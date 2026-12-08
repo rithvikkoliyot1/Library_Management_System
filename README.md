@@ -172,8 +172,6 @@ The project is managed using Trello with a five-day development schedule.
 GitHub is used for collaborative development and version control.
 
 - Maintain meaningful commit messages.
-- Use separate branches for individual features where appropriate.
-- Review changes before merging into the main branch.
 - Keep the repository updated throughout development.
 
 ## 11. Security and Ethical Considerations
