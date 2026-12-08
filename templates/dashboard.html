@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% from 'macros.html' import due, cover %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ g.user['name'] }}</h1>
+{% if stats %}
+  <p class="sub">Here is where the library stands today.</p>
+  <div class="strip">{% for label, value in stats.items() %}
+    <div class="{{ 'alert' if label == 'Overdue loans' and value }}"><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+  <div class="actions">
+    <a class="btn primary" href="{{ url_for('transactions.issue') }}">Issue or return a book</a>
+    <a class="btn" href="{{ url_for('books.add') }}">Add a book</a>
+    <a class="btn" href="{{ url_for('transactions.records', status='overdue') }}">View overdue loans</a>
+  </div>
+{% else %}
+  <p class="sub">Your loans and what to read next.</p>
+  <div class="two">
+    <section class="card"><h2>On loan</h2>
+    {% if loans %}<ul class="shelf">{% for l in loans %}
+      <li>{{ cover(l['title'], l['author'], l['category'], l['isbn'], 'sm') }}<div class="info"><strong>{{ l['title'] }}</strong><span class="muted">Issued {{ l['issue_date'] }}</span></div><span>{{ due(l) }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="empty-note">Nothing borrowed right now. <a href="{{ url_for('books.catalogue') }}">Browse the catalogue</a> to find a book.</p>{% endif %}</section>
+    <section class="card"><h2>Picked for you</h2>
+      {% include 'rec_list.html' %}
+      {% if recs %}<p style="margin:14px 0 0"><a href="{{ url_for('recommendations.show') }}">See all recommendations</a></p>{% endif %}</section>
+  </div>
+{% endif %}
+{% endblock %}

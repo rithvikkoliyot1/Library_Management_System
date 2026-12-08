@@ -1,0 +1,5 @@
+<div class="tablewrap"><table><tr><th>#</th>{% if show_student %}<th>Student</th>{% endif %}<th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th></tr>
+{% for r in records %}<tr><td>{{ r['transaction_id'] }}</td>{% if show_student %}<td>{{ r['student'] }} (#{{ r['user_id'] }})</td>{% endif %}
+  <td><div class="titlecell"><span class="spine {{ r['category']|spine }}" style="height:26px"></span>{{ r['title'] }}</div></td><td>{{ r['issue_date'] }}</td><td>{{ r['due_date'] }}</td><td>{{ r['return_date'] or '—' }}</td>
+  <td>{% if r['return_date'] %}<span class="badge ok">Returned</span>{% elif r['overdue'] %}<span class="badge bad">Overdue</span>{% else %}<span class="badge warn">Issued</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No records found.</td></tr>{% endfor %}</table></div>

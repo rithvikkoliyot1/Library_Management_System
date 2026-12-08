@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} · Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro logo() %}<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="8" width="7" height="19" rx="1.5" fill="#d9a441"/><rect x="12" y="3" width="7" height="24" rx="1.5" fill="#fff"/><rect x="21" y="10" width="6" height="17" rx="1.5" fill="#62bda4" transform="rotate(8 24 27)"/></svg>{% endmacro %}
+{% macro flashes() %}{% for category, message in get_flashed_messages(with_categories=true) %}<div class="flash {{ category }}" role="alert">{{ message }}</div>{% endfor %}{% endmacro %}
+{% set page_html %}{% block content %}{% endblock %}{% endset %}
+{% if g.user %}
+{% set ep = request.endpoint or '' %}
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="{{ url_for('index') }}">{{ logo() }} Library</a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('index') }}" class="{{ 'on' if ep == 'index' }}">Dashboard</a>
+      <a href="{{ url_for('books.catalogue') }}" class="{{ 'on' if ep.startswith('books.') }}">Books</a>
+      {% if g.user['role'] == 'student' %}
+        <a href="{{ url_for('transactions.history') }}" class="{{ 'on' if ep == 'transactions.history' }}">My history</a>
+        <a href="{{ url_for('recommendations.show') }}" class="{{ 'on' if ep.startswith('recommendations') }}">Recommendations</a>
+      {% else %}
+        <a href="{{ url_for('transactions.issue') }}" class="{{ 'on' if ep in ('transactions.issue','transactions.return_') }}">Issue &amp; return</a>
+        <a href="{{ url_for('transactions.records') }}" class="{{ 'on' if ep == 'transactions.records' }}">Records</a>
+        {% if g.user['role'] == 'admin' %}<a href="{{ url_for('users') }}" class="{{ 'on' if ep == 'users' }}">Users</a>{% endif %}
+      {% endif %}
+    </nav>
+    <div class="me"><strong>{{ g.user['name'] }}</strong><span>{{ g.user['role']|capitalize }}</span>
+      <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="link">Log out</button></form></div>
+  </aside>
+  <main class="content">{{ flashes() }}{{ page_html }}</main>
+</div>
+{% else %}
+<div class="auth">
+  <aside class="auth-side"><span class="brand" style="padding:0">{{ logo() }} Library</span>
+    <div class="auth-foot"><p>Borrow, return and find your next read.</p>
+      <div class="bookrow" aria-hidden="true">{% for c, h in [('s5',96),('s4',128),('s0',110),('s1',140),('s2',100),('s7',124),('s3',92),('s8',134),('s6',106),('s9',118)] %}<i class="spine {{ c }}" style="height:{{ h }}px"></i>{% endfor %}<i class="spine s1 lean" style="height:112px"></i></div>
+      <small>School &amp; college library system</small></div></aside>
+  <main class="auth-main"><div class="wrap">{{ flashes() }}{{ page_html }}</div></main>
+</div>
+{% endif %}
+</body>
+</html>

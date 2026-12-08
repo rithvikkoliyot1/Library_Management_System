@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Recommendations{% endblock %}
+{% block content %}
+<h1>Recommended for you</h1>
+<p class="sub">Books in the categories you borrow most, that are available now and that you haven't borrowed yet.</p>
+<section class="card">{% include 'rec_list.html' %}</section>
+<p class="muted">Suggestions are based only on the categories and authors in your own borrowing history. They are not a judgement of quality.</p>
+{% endblock %}

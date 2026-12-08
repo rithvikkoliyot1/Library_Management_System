@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block title %}Issue / Return{% endblock %}
+{% block content %}
+<h1>Issue &amp; return books</h1>
+<p class="sub">Enter the student ID and the book ID. IDs are listed on the Books page and in Records.</p>
+<div class="two">
+  <section class="card"><h2>Issue a book</h2>
+    <form method="post" action="{{ url_for('transactions.issue') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>Student ID <input type="number" name="student_id" min="1" required></label>
+      <label>Book ID <input type="number" name="book_id" min="1" required></label>
+      <button class="primary">Issue book</button></form></section>
+  <section class="card"><h2>Return a book</h2>
+    <form method="post" action="{{ url_for('transactions.return_') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>Student ID <input type="number" name="student_id" min="1" required></label>
+      <label>Book ID <input type="number" name="book_id" min="1" required></label>
+      <button class="primary">Process return</button></form></section>
+</div>
+<h2>Books currently issued</h2>
+<div class="tablewrap"><table><tr><th>Student</th><th>ID</th><th>Book</th><th>Book ID</th><th>Due</th><th></th></tr>
+{% for l in loans %}<tr><td>{{ l['student'] }}</td><td>{{ l['user_id'] }}</td><td>{{ l['title'] }}</td><td>{{ l['book_id'] }}</td>
+  <td>{{ l['due_date'] }} {% if l['overdue'] %}<span class="badge bad">Overdue</span>{% endif %}</td>
+  <td><form method="post" action="{{ url_for('transactions.return_') }}" class="inline">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="student_id" value="{{ l['user_id'] }}">
+    <input type="hidden" name="book_id" value="{{ l['book_id'] }}"><button class="link">Return</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="empty">No books are currently issued.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% from 'macros.html' import cover %}
+{% if recs %}
+<ul class="shelf">{% for r in recs %}
+  <li>{{ cover(r.book['title'], r.book['author'], r.book['category'], r.book['isbn'], 'sm') }}
+    <div class="info"><strong>{{ r.book['title'] }}</strong><span class="muted">{{ r.book['author'] }} · {{ r.book['category'] }}</span>
+      <div class="why">{{ r.reason }}</div></div>
+    <span class="badge ok">{{ r.book['available_copies'] }} available</span></li>{% endfor %}</ul>
+{% else %}<p class="empty-note">Borrow a book and your recommendations will appear here.</p>{% endif %}

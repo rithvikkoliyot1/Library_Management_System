@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Create your account</h1>
+  <p class="sub">For students. We only store your name, email and borrowing records.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>Full name <input name="name" required autocomplete="name"></label>
+    <label>Email <input type="email" name="email" required autocomplete="username"></label>
+    <label>Password (at least 8 characters) <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    <label>Confirm password <input type="password" name="confirm" minlength="8" required autocomplete="new-password"></label>
+    <button class="primary">Create account</button>
+  </form>
+  <p class="muted" style="margin-top:18px">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+{% endblock %}

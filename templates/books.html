@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% from 'macros.html' import cover %}{% block title %}Books{% endblock %}
+{% block content %}
+<h1>Book catalogue</h1>
+<p class="sub">Search by title, author or category. Each colour is a category.</p>
+<form method="get" class="searchbar">
+  <input type="hidden" name="view" value="{{ view }}">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search books" aria-label="Search books">
+  <button class="primary">Search</button>
+  {% if g.user['role'] != 'student' %}<a class="btn" href="{{ url_for('books.add') }}">Add a book</a>{% endif %}
+<span class="seg" role="group" aria-label="View"><a href="{{ url_for('books.catalogue', q=q, view='shelf') }}" class="{{ 'on' if view == 'shelf' }}">Shelf</a><a href="{{ url_for('books.catalogue', q=q, view='list') }}" class="{{ 'on' if view == 'list' }}">List</a></span>
+</form>
+{% if view == 'shelf' %}
+{% if books %}<div class="shelf-grid">{% for b in books %}
+  <article class="volume {{ 'out' if b['available_copies'] == 0 }}">
+    <div class="stand">{{ cover(b['title'], b['author'], b['category'], b['isbn']) }}</div>
+    <div class="meta"><h3>{{ b['title'] }}</h3><p class="muted">{{ b['author'] }}</p>
+      <span class="badge {{ 'ok' if b['available_copies'] > 0 else 'bad' }}">{{ b['available_copies'] }} of {{ b['total_copies'] }} available</span>
+      <p class="ids muted">Book ID {{ b['book_id'] }}{% if g.user['role'] != 'student' %} · <a href="{{ url_for('books.edit', book_id=b['book_id']) }}">Edit</a>{% endif %}</p></div>
+  </article>{% endfor %}</div>
+{% else %}<p class="card empty-note">No books match your search. Try a different title, author or category.</p>{% endif %}
+{% else %}
+<div class="tablewrap"><table>
+  <tr><th>ID</th><th>Book</th><th>Category</th><th>Availability</th>{% if g.user['role'] != 'student' %}<th></th>{% endif %}</tr>
+  {% for b in books %}
+  {% set pct = (100 * b['available_copies'] / b['total_copies'])|round|int if b['total_copies'] else 0 %}
+  <tr><td class="muted">{{ b['book_id'] }}</td>
+    <td><div class="titlecell"><span class="spine {{ b['category']|spine }}"></span><div><strong>{{ b['title'] }}</strong><small>{{ b['author'] }}</small></div></div></td>
+    <td>{{ b['category'] }}</td>
+    <td><span class="meter {{ 'none' if b['available_copies'] == 0 }}"><i style="width:{{ pct }}%"></i></span><span class="availtext {{ 'none' if b['available_copies'] == 0 }}">{{ b['available_copies'] }} of {{ b['total_copies'] }} available</span></td>
+    {% if g.user['role'] != 'student' %}<td><div class="row-actions">
+      <a href="{{ url_for('books.edit', book_id=b['book_id']) }}">Edit</a>
+      <form method="post" action="{{ url_for('books.delete', book_id=b['book_id']) }}" class="inline" onsubmit="return confirm('Delete this book?')"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="link danger">Delete</button></form>
+    </div></td>{% endif %}</tr>
+  {% else %}<tr><td colspan="5" class="empty">No books match your search. Try a different title, author or category.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

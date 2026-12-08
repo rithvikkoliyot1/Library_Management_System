@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Records{% endblock %}
+{% block content %}
+<h1>Borrowing records</h1>
+<p class="filters">{% for s in ['all','active','overdue','returned'] %}
+  <a class="btn {{ 'primary' if s == status }}" href="{{ url_for('transactions.records', status=s) }}">{{ s|capitalize }}</a>{% endfor %}</p>
+{% set show_student = true %}{% include 'tx_table.html' %}
+{% endblock %}

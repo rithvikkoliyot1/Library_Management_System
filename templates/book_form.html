@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}{{ 'Edit' if book else 'Add' }} book{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{{ 'Edit book' if book else 'Add a book' }}</h1>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>Title <input name="title" value="{{ request.form.get('title', book['title'] if book else '') }}" required></label>
+    <label>Author <input name="author" value="{{ request.form.get('author', book['author'] if book else '') }}" required></label>
+    <label>Category <input name="category" value="{{ request.form.get('category', book['category'] if book else '') }}" required></label>
+    <label>Total copies <input type="number" min="1" name="total_copies" value="{{ request.form.get('total_copies', book['total_copies'] if book else 1) }}" required></label>
+    <label>ISBN <span class="muted">(optional)</span> <input name="isbn" inputmode="numeric" placeholder="e.g. 9780132350884" value="{{ request.form.get('isbn', (book['isbn'] or '') if book else '') }}">
+      <small class="muted">With an ISBN the real cover is shown when you are online. Without one, a cover is generated.</small></label>
+    <button class="primary">Save</button> <a class="btn" href="{{ url_for('books.catalogue') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% macro due(l) %}{% if l['days_left'] < 0 %}<span class="badge bad">Overdue by {{ -l['days_left'] }} day{{ '' if l['days_left'] == -1 else 's' }}</span>{% elif l['days_left'] == 0 %}<span class="badge warn">Due today</span>{% else %}Due in {{ l['days_left'] }} day{{ '' if l['days_left'] == 1 else 's' }}{% endif %}{% endmacro %}
+
+{# Book cover: a generated cover (always works) with the real cover from Open Library layered on top when an ISBN is set. #}
+{% macro cover(title, author, category, isbn, size='') %}<div class="cover {{ category|spine }} {{ size }}" role="img" aria-label="Cover of {{ title }}"><div class="cv"><span class="ct">{{ title }}</span><span class="ca">{{ author }}</span></div>{% if isbn %}<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/isbn/{{ isbn }}-M.jpg?default=false" onerror="this.remove()">{% endif %}</div>{% endmacro %}
