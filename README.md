@@ -152,7 +152,7 @@ http://127.0.0.1:5000
 
 | Member | Responsibility |
 |---|---|
-| Vedanth | Database design and backend integration |
+| Vishnu | Database design and backend integration |
 | Pranav | Book management, issue/return and borrowing history |
 | Samrudh | Recommendation algorithm and testing |
 | Rithvik | Authentication, frontend and GitHub management |
